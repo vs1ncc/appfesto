@@ -362,7 +362,12 @@ cat > /mnt/user-data/outputs/restaurant-saas.html << 'HTMLEOF'
             </div>
           </div>
         );
-        if(mobile)return(<><{open&&<div style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.6)",zIndex:900,backdropFilter:"blur(2px)"}} onClick={onClose}/>}<div style={{position:"fixed",left:0,top:0,bottom:0,width:260,background:C.surface,borderRight:`1px solid ${C.border}`,zIndex:1000,transform:open?"translateX(0)":"translateX(-100%)",transition:"transform 0.3s cubic-bezier(0.4,0,0.2,1)",overflow:"auto",display:"flex",flexDirection:"column",boxShadow:open?"4px 0 40px rgba(0,0,0,0.4)":"none"}}>{content}</div></>);
+        if(mobile)return(
+          <>
+            <div style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.6)",zIndex:900,backdropFilter:"blur(2px)"}} onClick={onClose}/>
+            <div style={{position:"fixed",left:0,top:0,bottom:0,width:260,background:C.surface,borderRight:`1px solid ${C.border}`,zIndex:1000,transform:open?"translateX(0)":"translateX(-100%)",transition:"transform 0.3s cubic-bezier(0.4,0,0.2,1)",overflow:"auto",display:"flex",flexDirection:"column",boxShadow:open?"4px 0 40px rgba(0,0,0,0.4)":"none"}}>{content}</div>
+          </>
+        );
         return(<div style={{width:220,background:C.surface,borderRight:`1px solid ${C.border}`,display:"flex",flexDirection:"column",flexShrink:0,overflow:"auto"}}>{content}</div>);
       }
 
